@@ -38,3 +38,33 @@ class UserResponse(BaseModel):
 
     class Config:
         from_attributes = True  # DB 모델(SQLAlchemy)을 Pydantic으로 자동 변환해주는 마법의 옵션
+
+class UserLogin(BaseModel):
+    login_id: str
+    password: str
+
+# schemas.py 맨 아래에 추가
+
+class ProductResponse(BaseModel):
+    product_id: int
+    store_id: int
+    name: str
+    original_price: int
+    discount_price: int
+    stock_quantity: int
+    # 시간은 문자열로 변환되어 전송됨
+    
+    class Config:
+        from_attributes = True
+
+class OrderCreate(BaseModel):
+    customer_id: int
+    product_id: int
+    quantity: int
+
+class OrderResponse(BaseModel):
+    order_id: int
+    status: str
+
+    class Config:
+        from_attributes = True
